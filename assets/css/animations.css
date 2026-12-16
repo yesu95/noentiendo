@@ -243,6 +243,30 @@ html.js [data-hero].is-ready [data-hero-sticker] {
     box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.faq__item {
+  transition: background-color 0.2s ease;
+}
+
+.faq__question {
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.faq__icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about__sticker,
+.about__photo img,
+.product__figure img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product__figure {
+  overflow: hidden;
+}
+
 @media (hover: hover) and (pointer: fine) {
   html.js .product-card[data-reveal].is-inview:hover {
     transform: translate(-3px, -3px);
@@ -283,6 +307,26 @@ html.js [data-hero].is-ready [data-hero-sticker] {
   .product__thumb:hover {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0 var(--color-black);
+  }
+
+  .faq__item:hover {
+    background: var(--color-cream);
+  }
+
+  .faq__question:hover {
+    box-shadow: inset 4px 0 0 var(--color-black);
+  }
+
+  html.js .about__media--collage:hover .about__sticker.is-inview {
+    transform: rotate(-4deg);
+  }
+
+  html.js .about__photo[data-reveal="media"].is-inview:hover img {
+    transform: scale(1.03);
+  }
+
+  html.js .product__figure[data-reveal="media"].is-inview:hover img {
+    transform: scale(1.02);
   }
 }
 

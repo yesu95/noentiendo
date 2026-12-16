@@ -159,6 +159,7 @@
       btn.type = 'button';
       btn.className = 'product__thumb' + (index === 0 ? ' is-active' : '');
       btn.setAttribute('data-thumb-src', root + src);
+      btn.setAttribute('data-reveal', 'fade');
       btn.setAttribute('aria-label', 'Ver imagen ' + (index + 1));
 
       var img = document.createElement('img');
