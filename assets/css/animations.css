@@ -352,6 +352,95 @@ html.js [data-parallax] {
   }
 }
 
+/* ==================== PRELOADER ==================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--color-black);
+  color: var(--color-white);
+  transform: translateY(0);
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+html:not(.js) .preloader {
+  display: none;
+}
+
+.preloader.is-covering {
+  transition-duration: 0.35s;
+}
+
+.preloader.is-done {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.preloader__inner {
+  width: min(100%, 1600px);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.preloader__word {
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 12vw, 10rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+.preloader__bar {
+  height: 0.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.preloader__bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-yellow);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.preloader__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.preloader__count {
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-yellow);
+}
+
+@media (max-width: 480px) {
+  .preloader {
+    padding: 1rem;
+  }
+
+  .preloader__row {
+    font-size: 0.68rem;
+  }
+}
+
 /* Red de seguridad: si animations.js no arranca, nada queda oculto */
 html.motion-fallback [data-reveal],
 html.motion-fallback [data-hero] [data-hero-item],
@@ -426,5 +515,9 @@ html.motion-fallback [data-parallax] {
 
   html.js [data-parallax] {
     transform: none;
+  }
+
+  .preloader {
+    display: none;
   }
 }

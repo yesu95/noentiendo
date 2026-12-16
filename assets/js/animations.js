@@ -263,11 +263,114 @@
     });
   }
 
+  /* ==================== PRELOADER Y TRANSICIONES ==================== */
+  function initPreloader() {
+    var preloader = document.querySelector('[data-preloader]');
+    if (!preloader) return;
+
+    if (reduceMotion) {
+      preloader.remove();
+      return;
+    }
+
+    var storageKey = 'noentiendo:visited';
+    var firstVisit = true;
+
+    try {
+      firstVisit = !sessionStorage.getItem(storageKey);
+      sessionStorage.setItem(storageKey, '1');
+    } catch (error) {
+      firstVisit = true;
+    }
+
+    var duration = firstVisit ? 1100 : 300;
+    var count = preloader.querySelector('[data-preloader-count]');
+    var bar = preloader.querySelector('[data-preloader-bar]');
+    var start = performance.now();
+    var finished = false;
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      preloader.classList.add('is-done');
+      window.setTimeout(function () {
+        preloader.setAttribute('aria-hidden', 'true');
+      }, 700);
+    }
+
+    function frame(now) {
+      var progress = Math.min(1, (now - start) / duration);
+      if (count) count.textContent = String(Math.round(progress * 100)).padStart(2, '0');
+      if (bar) bar.style.transform = 'scaleX(' + progress + ')';
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        finish();
+      }
+    }
+
+    preloader.addEventListener('wheel', function (event) {
+      event.preventDefault();
+    }, { passive: false });
+
+    preloader.addEventListener('touchmove', function (event) {
+      event.preventDefault();
+    }, { passive: false });
+
+    requestAnimationFrame(frame);
+
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) preloader.remove();
+    });
+
+    var leaving = false;
+
+    document.addEventListener('click', function (event) {
+      if (leaving || event.defaultPrevented) return;
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      var link = event.target.closest('a[href]');
+      if (!link) return;
+      if (link.target && link.target !== '_self') return;
+      if (link.hasAttribute('download')) return;
+
+      var url;
+      try {
+        url = new URL(link.href, window.location.href);
+      } catch (error) {
+        return;
+      }
+
+      if (url.origin !== window.location.origin) return;
+      if (url.protocol !== 'http:' && url.protocol !== 'https:' && url.protocol !== 'file:') return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+
+      event.preventDefault();
+      leaving = true;
+      preloader.classList.remove('is-done');
+      preloader.classList.add('is-covering');
+      preloader.removeAttribute('aria-hidden');
+
+      window.setTimeout(function () {
+        window.location.href = url.href;
+      }, 360);
+
+      window.setTimeout(function () {
+        if (!leaving) return;
+        leaving = false;
+        preloader.classList.remove('is-covering');
+        preloader.classList.add('is-done');
+        preloader.setAttribute('aria-hidden', 'true');
+      }, 2500);
+    });
+  }
+
   initSmoothScroll();
   initParallax();
   initSplitText();
   initHero();
   initReveals();
+  initPreloader();
 
   window.NoentiendoMotion = { reveal: initReveals };
 })();
