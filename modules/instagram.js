@@ -9,7 +9,7 @@
   mount.innerHTML =
     '<section class="instagram" aria-labelledby="instagram-title">' +
       '<div class="instagram__inner">' +
-        '<h2 class="instagram__title" id="instagram-title">instagram</h2>' +
+        '<h2 class="instagram__title" id="instagram-title" data-split>instagram</h2>' +
         '<div class="instagram__grid">' +
           '<a class="instagram__item" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram">' +
             '<img src="' + root + 'assets/img/otros/image_21.png" alt="Publicación de Instagram noentiendo">' +

@@ -165,6 +165,56 @@
     items.forEach(function (item) { observer.observe(item); });
   }
 
+  /* ==================== TEXTO PARTIDO ==================== */
+  function initSplitText() {
+    var elements = Array.prototype.slice.call(document.querySelectorAll('[data-split]'));
+    if (!elements.length) return;
+
+    elements.forEach(function (element) {
+      if (element.getAttribute('data-split-ready')) return;
+
+      var text = element.textContent.replace(/\s+/g, ' ').trim();
+      if (!text) return;
+
+      element.setAttribute('aria-label', text);
+      element.setAttribute('data-split-ready', '');
+      element.textContent = '';
+
+      text.split(' ').forEach(function (word, index, words) {
+        var outer = document.createElement('span');
+        outer.className = 'split-word';
+        outer.setAttribute('aria-hidden', 'true');
+
+        var inner = document.createElement('span');
+        inner.className = 'split-word__inner';
+        inner.textContent = word;
+        inner.style.setProperty('--word-i', index);
+
+        outer.appendChild(inner);
+        element.appendChild(outer);
+
+        if (index < words.length - 1) {
+          element.appendChild(document.createTextNode(' '));
+        }
+      });
+    });
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      elements.forEach(function (element) { element.classList.add('is-inview'); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-inview');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+
+    elements.forEach(function (element) { observer.observe(element); });
+  }
+
   /* ==================== HERO ==================== */
   function initHero() {
     var hero = document.querySelector('[data-hero]');
@@ -183,6 +233,7 @@
   }
 
   initSmoothScroll();
+  initSplitText();
   initHero();
   initReveals();
 
