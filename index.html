@@ -4,7 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (document.documentElement.classList.contains('is-motion-ready')) return;
+      document.documentElement.classList.add('motion-fallback');
+      var preloader = document.querySelector('[data-preloader]');
+      if (preloader) preloader.classList.add('is-done');
+    }, 3000);
+  </script>
   <title>noentiendo | home</title>
   <meta name="description" content="No entiendes el diseño. Y no pasa nada. Tienda de camisetas y tazas con actitud.">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
@@ -36,21 +44,21 @@
   <!-- ==================== MAIN ==================== -->
   <main>
     <!-- ==================== HERO ==================== -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" data-hero aria-labelledby="hero-title">
       <div class="hero__content">
-        <h1 class="hero__title" id="hero-title">no entiendo</h1>
-        <p class="hero__text">noentiendo es eso que no sabes explicar, pero no puedes ignorar.</p>
-        <p class="hero__text">No entiendes el diseño. Y no pasa nada. A veces no hay que entenderlo todo para que
+        <h1 class="hero__title" id="hero-title" data-hero-item>no entiendo</h1>
+        <p class="hero__text" data-hero-item>noentiendo es eso que no sabes explicar, pero no puedes ignorar.</p>
+        <p class="hero__text" data-hero-item>No entiendes el diseño. Y no pasa nada. A veces no hay que entenderlo todo para que
           funcione. A veces solo hace falta llevarlo puesto.</p>
-        <div class="hero__cta">
+        <div class="hero__cta" data-hero-item>
           <a class="btn btn--primary" href="pages/camisetas.html">Ver la tienda</a>
         </div>
       </div>
       <div class="hero__media">
-        <div class="hero__media-frame">
+        <div class="hero__media-frame" data-hero-media>
           <img src="assets/img/otros/image_11.png" alt="Cartel de noentiendo en la calle">
         </div>
-        <img class="hero__sticker" src="assets/img/logo.png" alt="" aria-hidden="true">
+        <img class="hero__sticker" src="assets/img/logo.png" alt="" aria-hidden="true" data-hero-sticker>
       </div>
     </section>
 

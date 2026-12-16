@@ -7,6 +7,8 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  root.classList.add('is-motion-ready');
+
   function isOverlayOpen() {
     return document.body.style.overflow === 'hidden' ||
       !!document.querySelector('.drawer.is-open');
@@ -163,7 +165,25 @@
     items.forEach(function (item) { observer.observe(item); });
   }
 
+  /* ==================== HERO ==================== */
+  function initHero() {
+    var hero = document.querySelector('[data-hero]');
+    if (!hero) return;
+
+    if (reduceMotion) {
+      hero.classList.add('is-ready');
+      return;
+    }
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        hero.classList.add('is-ready');
+      });
+    });
+  }
+
   initSmoothScroll();
+  initHero();
   initReveals();
 
   window.NoentiendoMotion = { reveal: initReveals };
