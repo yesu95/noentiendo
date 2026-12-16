@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Producto | noentiendo</title>
+  <meta name="description" content="Ficha de producto noentiendo.">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body id="top" data-page="product">
+  <!-- ==================== MARQUEE ==================== -->
+  <div data-component="marquee"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <div data-component="header"></div>
+
+  <!-- ==================== MAIN ==================== -->
+  <main>
+    <!-- ==================== PRODUCTO ==================== -->
+    <section class="product" data-product>
+      <a class="back-link" href="camisetas.html" data-product-back>← Volver a la tienda</a>
+
+      <div class="product__layout">
+        <div class="product__gallery">
+          <div class="product__thumbs" data-product-thumbs>
+            <button class="product__thumb is-active" type="button" aria-label="Ver imagen 1">
+              <img src="../assets/img/tazas/taza_4.png" alt="Taza ¡Poof!">
+            </button>
+            <button class="product__thumb" type="button" aria-label="Ver imagen 2">
+              <img src="../assets/img/tazas/taza_4.png" alt="Taza ¡Poof!">
+            </button>
+            <button class="product__thumb" type="button" aria-label="Ver imagen 3">
+              <img src="../assets/img/tazas/taza_4.png" alt="Taza ¡Poof!">
+            </button>
+          </div>
+
+          <figure class="product__figure">
+            <img src="../assets/img/tazas/taza_4.png" alt="Taza ¡Poof!" data-product-image>
+          </figure>
+        </div>
+
+        <div class="product__info">
+          <p class="product__category" data-product-category>Taza</p>
+          <h1 class="product__title" data-product-title>Taza ¡Poof!</h1>
+          <p class="product__price" data-product-price>9.90 €</p>
+          <p class="product__desc" data-product-desc>
+            Desaparece el café. Aparecen las dudas. Magia cotidiana. Cerámica resistente para sobrevivir a mañanas que tampoco entiendes.
+          </p>
+
+          <div class="product__actions">
+            <div class="qty" data-qty>
+              <button class="qty__btn" type="button" aria-label="Disminuir cantidad" data-qty-minus>−</button>
+              <span class="qty__value" data-qty-value>1</span>
+              <button class="qty__btn" type="button" aria-label="Aumentar cantidad" data-qty-plus>+</button>
+            </div>
+            <button class="btn btn--primary" type="button" data-add-to-cart>Añadir al carrito</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <div data-component="footer"></div>
+
+  <!-- ==================== DRAWERS ==================== -->
+  <div data-component="cart-drawer"></div>
+
+  <script src="../modules/marquee.js" defer></script>
+  <script src="../modules/header.js" defer></script>
+  <script src="../modules/footer.js" defer></script>
+  <script src="../modules/cart-drawer.js" defer></script>
+  <script src="../modules/product.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

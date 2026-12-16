@@ -1,0 +1,44 @@
+:root {
+  /* Colores */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-cream: #F3EFE6;
+  --color-red: #E8341C;
+  --color-yellow: #FFD43B;
+  --color-gray: #B9B4A8;
+
+  /* Tipografía */
+  --font-heading: "Bricolage Grotesque", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Escala tipográfica */
+  --text-xs: 0.8125rem;
+  --text-sm: 1rem;
+  --text-base: 1.0625rem;
+  --text-md: 1.15rem;
+  --text-lg: 1.4rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+  --text-hero: clamp(2.75rem, 7vw, 6.5rem);
+  --text-display: clamp(2.2rem, 4.6vw, 4rem);
+
+  /* Espaciado */
+  --space-2: 0.25rem;
+  --space-4: 0.5rem;
+  --space-6: 0.75rem;
+  --space-8: 1rem;
+  --space-12: 1.5rem;
+  --space-16: 2rem;
+  --space-24: 3rem;
+  --space-32: 4rem;
+  --space-48: 6rem;
+  --space-64: 8rem;
+
+  /* Layout */
+  --container: 1440px;
+  --border: 2px solid var(--color-black);
+  --border-thick: 3px solid var(--color-black);
+  --shadow-hard: 5px 5px 0 var(--color-black);
+  --shadow-hard-sm: 4px 4px 0 var(--color-black);
+}

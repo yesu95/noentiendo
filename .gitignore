@@ -1,0 +1,17 @@
+# Referencias de diseño y material de trabajo local
+_refs/
+
+# Sistemas operativos
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores y herramientas
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos temporales y logs
+*.tmp
+*.log
