@@ -15,6 +15,7 @@ Repositorio: <https://github.com/yesu95/noentiendo>
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Instalación y ejecución](#instalación-y-ejecución)
 - [Secciones del sitio](#secciones-del-sitio)
+- [Animaciones y movimiento](#animaciones-y-movimiento)
 - [Componentes JavaScript](#componentes-javascript)
 - [Notas sobre el carrito](#notas-sobre-el-carrito)
 - [Flujo de Git](#flujo-de-git)
@@ -167,20 +168,38 @@ Si el slug no existe, se muestra `taza-poof` como producto por defecto.
 
 ---
 
+## Animaciones y movimiento
+
+Todo el movimiento se implementa con JavaScript y CSS nativos, sin librerías externas, en `assets/js/animations.js` y `assets/css/animations.css`.
+
+- **Scroll inercial**: interpolación con `requestAnimationFrame` en escritorio. En dispositivos táctiles se mantiene el scroll nativo.
+- **Reveals al hacer scroll**: `IntersectionObserver` sobre `[data-reveal]`, con variantes `fade`, `left`, `right`, `scale`, `clip` y `media`, y delays escalonados mediante `[data-stagger]`.
+- **Texto partido**: los elementos `[data-split]` se dividen en palabras dentro de máscaras y se animan al entrar en pantalla.
+- **Entrada del hero**: timeline de título, párrafos, CTA, imagen y sticker.
+- **Imágenes y collage**: máscaras `clip-path` con escala suave en collage, Instagram, About y ficha de producto.
+- **Hovers y marquee**: elevación de tarjetas, zoom de imágenes, subrayados animados, sticker del footer y cinta superior en movimiento continuo.
+- **Parallax**: el sticker del footer se desplaza ligeramente con el scroll.
+- **Preloader**: intro completa en la primera visita y barrido rápido en navegaciones internas. El estado se guarda en `sessionStorage`.
+- **Accesibilidad**: con `prefers-reduced-motion: reduce` se desactivan scroll inercial, reveals, splits, parallax, marquee y preloader. Si JavaScript no está disponible, el contenido permanece visible.
+
+La clase `js` se añade en el `<head>` antes de pintar para evitar parpadeos. Si `animations.js` no llegara a arrancar, un temporizador de seguridad añade `motion-fallback` y muestra todo el contenido.
+
+---
+
 ## Componentes JavaScript
 
 Los componentes se montan en elementos con `data-component="..."` y se cargan con `<script defer>` en el `<head>` del HTML.
 
 | Archivo | Selector | Función |
 | --- | --- | --- |
-| `modules/marquee.js` | `[data-component="marquee"]` | Cinta de envíos |
+| `modules/marquee.js` | `[data-component="marquee"]` | Cinta de envíos en movimiento continuo |
 | `modules/header.js` | `[data-component="header"]` | Header y estado activo de navegación |
 | `modules/instagram.js` | `[data-component="instagram"]` | Bloque de Instagram |
 | `modules/footer.js` | `[data-component="footer"]` | Footer compartido |
 | `modules/cart-drawer.js` | `[data-component="cart-drawer"]` | Overlay, menú móvil y carrito |
 | `modules/product.js` | `[data-product]` | Producto, imágenes, migas de vuelta y título |
 | `assets/js/main.js` | Global | Apertura/cierre de drawers, tecla Escape, carrito demo y cantidad |
-| `assets/js/animations.js` | Global | Scroll inercial, reveals y movimiento de la interfaz |
+| `assets/js/animations.js` | Global | Scroll inercial, reveals, split de texto, parallax y preloader |
 
 ---
 
