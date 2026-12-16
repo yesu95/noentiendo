@@ -173,6 +173,35 @@ html.js [data-hero].is-ready [data-hero-sticker] {
   transform: rotate(-6deg) scale(1);
 }
 
+/* ==================== MARQUEE ==================== */
+.marquee__track {
+  padding-right: 2.5rem;
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-12.5%, 0, 0);
+  }
+}
+
+/* ==================== FOCO VISIBLE ==================== */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 3px;
+}
+
 /* ==================== HOVERS ==================== */
 .product-card {
   position: relative;
@@ -519,5 +548,9 @@ html.motion-fallback [data-parallax] {
 
   .preloader {
     display: none;
+  }
+
+  .marquee__track {
+    animation: none;
   }
 }
