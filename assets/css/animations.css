@@ -267,6 +267,20 @@ html.js [data-hero].is-ready [data-hero-sticker] {
   overflow: hidden;
 }
 
+/* ==================== FOOTER ==================== */
+.footer__sticker img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer__email {
+  transition: color 0.2s ease;
+}
+
+html.js [data-parallax] {
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
 @media (hover: hover) and (pointer: fine) {
   html.js .product-card[data-reveal].is-inview:hover {
     transform: translate(-3px, -3px);
@@ -328,6 +342,14 @@ html.js [data-hero].is-ready [data-hero-sticker] {
   html.js .product__figure[data-reveal="media"].is-inview:hover img {
     transform: scale(1.02);
   }
+
+  .footer__sticker:hover img {
+    transform: rotate(14deg) scale(1.06);
+  }
+
+  .footer__email:hover {
+    color: var(--color-yellow);
+  }
 }
 
 /* Red de seguridad: si animations.js no arranca, nada queda oculto */
@@ -355,6 +377,10 @@ html.motion-fallback [data-reveal="media"] img {
   clip-path: none;
   transform: none;
   transition: none;
+}
+
+html.motion-fallback [data-parallax] {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -396,5 +422,9 @@ html.motion-fallback [data-reveal="media"] img {
     clip-path: none;
     transform: none;
     transition: none;
+  }
+
+  html.js [data-parallax] {
+    transform: none;
   }
 }

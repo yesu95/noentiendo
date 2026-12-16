@@ -165,6 +165,37 @@
     items.forEach(function (item) { observer.observe(item); });
   }
 
+  /* ==================== PARALLAX ==================== */
+  function initParallax() {
+    var elements = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+    if (!elements.length || reduceMotion) return;
+
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var viewport = window.innerHeight;
+
+      elements.forEach(function (element) {
+        var speed = parseFloat(element.getAttribute('data-parallax')) || 0;
+        var rect = element.getBoundingClientRect();
+        var center = rect.top + rect.height / 2;
+        var offset = (center - viewport / 2) * speed;
+        element.style.setProperty('--parallax-y', offset.toFixed(2) + 'px');
+      });
+    }
+
+    function requestUpdate() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    update();
+  }
+
   /* ==================== TEXTO PARTIDO ==================== */
   function initSplitText() {
     var elements = Array.prototype.slice.call(document.querySelectorAll('[data-split]'));
@@ -233,6 +264,7 @@
   }
 
   initSmoothScroll();
+  initParallax();
   initSplitText();
   initHero();
   initReveals();

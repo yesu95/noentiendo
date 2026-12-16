@@ -11,20 +11,20 @@
     '<footer class="site-footer">' +
       '<div class="footer__inner">' +
         '<div class="footer__left">' +
-          '<p class="footer__brand-name">no<br>entiendo</p>' +
-          '<nav class="footer__social-links" aria-label="Redes sociales">' +
-            '<a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">instagram</a>' +
-            '<a href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer">pinterest</a>' +
-            '<a href="' + root + pages + 'faq.html">faq</a>' +
+          '<p class="footer__brand-name" data-reveal>no<br>entiendo</p>' +
+          '<nav class="footer__social-links" aria-label="Redes sociales" data-stagger>' +
+            '<a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" data-reveal="fade">instagram</a>' +
+            '<a href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer" data-reveal="fade">pinterest</a>' +
+            '<a href="' + root + pages + 'faq.html" data-reveal="fade">faq</a>' +
           '</nav>' +
         '</div>' +
         '<div class="footer__right">' +
-          '<div class="footer__contact">' +
+          '<div class="footer__contact" data-reveal="fade">' +
             '<p class="footer__contact-label">contact</p>' +
             '<a class="footer__email" href="mailto:info@noentiendo.es">info@noentiendo.es</a>' +
           '</div>' +
-          '<div class="footer__right-bottom">' +
-            '<a class="footer__sticker" href="#top" aria-label="Volver arriba">' +
+          '<div class="footer__right-bottom" data-reveal="fade">' +
+            '<a class="footer__sticker" href="#top" aria-label="Volver arriba" data-parallax="0.06">' +
               '<span class="footer__sticker-text">Llévame<br>arriba</span>' +
               '<img src="' + root + 'assets/img/egg.png" alt="" aria-hidden="true">' +
             '</a>' +
