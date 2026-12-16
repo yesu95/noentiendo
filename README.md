@@ -35,7 +35,7 @@ No hay backend, base de datos ni pasarela de pago. Todo el comportamiento se eje
 ## Tecnologías
 
 - **HTML5** semántico.
-- **CSS** con custom properties definidas en `css/tokens.css`.
+- **CSS** con custom properties definidas en `assets/css/tokens.css`.
 - **JavaScript vanilla**, sin frameworks.
 - **Google Fonts**: Bricolage Grotesque, DM Sans y Space Mono.
 - Componentes reutilizables renderizados desde `modules/`.
@@ -48,6 +48,9 @@ No hay backend, base de datos ni pasarela de pago. Todo el comportamiento se eje
 ```text
 noentiendo/
 ├── assets/
+│   ├── css/
+│   │   ├── main.css         # Layout, componentes y estilos generales
+│   │   └── tokens.css       # Colores, tipografías, espaciado y variables
 │   ├── img/
 │   │   ├── camisetas/       # Imágenes de producto de camisetas
 │   │   ├── otros/           # Collages, carteles y gráficos de marca
@@ -55,12 +58,9 @@ noentiendo/
 │   │   ├── egg.png          # Sticker usado en el footer
 │   │   ├── favicon.png      # Favicon
 │   │   └── logo.png         # Logotipo principal
+│   ├── js/
+│   │   └── main.js          # Drawers, carrito demo y control de cantidad
 │   └── videos/              # Recursos de vídeo reservados
-├── css/
-│   ├── main.css             # Layout, componentes y estilos generales
-│   └── tokens.css           # Colores, tipografías, espaciado y variables
-├── js/
-│   └── main.js              # Drawers, carrito demo y control de cantidad
 ├── modules/
 │   ├── cart-drawer.js       # Menú móvil y panel del carrito
 │   ├── footer.js            # Footer compartido
@@ -167,7 +167,7 @@ Si el slug no existe, se muestra `taza-poof` como producto por defecto.
 
 ## Componentes JavaScript
 
-Los componentes se montan en elementos con `data-component="..."` y se cargan con `<script defer>` al final del HTML.
+Los componentes se montan en elementos con `data-component="..."` y se cargan con `<script defer>` en el `<head>` del HTML.
 
 | Archivo | Selector | Función |
 | --- | --- | --- |
@@ -177,7 +177,7 @@ Los componentes se montan en elementos con `data-component="..."` y se cargan co
 | `modules/footer.js` | `[data-component="footer"]` | Footer compartido |
 | `modules/cart-drawer.js` | `[data-component="cart-drawer"]` | Overlay, menú móvil y carrito |
 | `modules/product.js` | `[data-product]` | Producto, imágenes, migas de vuelta y título |
-| `js/main.js` | Global | Apertura/cierre de drawers, tecla Escape, carrito demo y cantidad |
+| `assets/js/main.js` | Global | Apertura/cierre de drawers, tecla Escape, carrito demo y cantidad |
 
 ---
 
