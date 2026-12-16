@@ -23,7 +23,7 @@
           '<nav class="main-nav" aria-label="Navegación principal">' +
             '<ul class="main-nav__list">' +
               '<li><a class="main-nav__link' + (isHome ? ' is-active' : '') + '" href="' + root + 'index.html">Home</a></li>' +
-              '<li><a class="main-nav__link' + (isShop ? ' is-active' : '') + '" href="' + root + pages + 'camisetas.html">Tienda</a></li>' +
+              '<li><a class="main-nav__link' + (isShop ? ' is-active' : '') + '" href="' + root + pages + 'camisetas.html"' + (isShop ? ' data-no-preloader' : '') + '>Tienda</a></li>' +
               '<li><a class="main-nav__link' + (isAbout ? ' is-active' : '') + '" href="' + root + pages + 'about.html">About</a></li>' +
               '<li><a class="main-nav__link' + (isFaq ? ' is-active' : '') + '" href="' + root + pages + 'faq.html">FAQ</a></li>' +
             '</ul>' +

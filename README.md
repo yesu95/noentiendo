@@ -176,10 +176,11 @@ Todo el movimiento se implementa con JavaScript y CSS nativos, sin librerías ex
 - **Reveals al hacer scroll**: `IntersectionObserver` sobre `[data-reveal]`, con variantes `fade`, `left`, `right`, `scale`, `clip` y `media`, y delays escalonados mediante `[data-stagger]`.
 - **Texto partido**: los elementos `[data-split]` se dividen en palabras dentro de máscaras y se animan al entrar en pantalla.
 - **Entrada del hero**: timeline de título, párrafos, CTA, imagen y sticker.
-- **Imágenes y collage**: máscaras `clip-path` con escala suave en collage, Instagram, About y ficha de producto.
-- **Hovers y marquee**: elevación de tarjetas, zoom de imágenes, subrayados animados, sticker del footer y cinta superior en movimiento continuo.
+- **Imágenes y collage**: máscaras `clip-path` con fondo amarillo durante el reveal y escala suave en collage, Instagram, About y ficha de producto.
+- **Hovers y marquee**: zoom de imágenes de producto, subrayado animado en header y footer, sticker del footer y cinta superior en movimiento continuo.
+- **FAQ**: apertura y cierre del acordeón con transición de altura y rotación del icono.
 - **Parallax**: el sticker del footer se desplaza ligeramente con el scroll.
-- **Preloader**: intro completa en la primera visita y barrido rápido en navegaciones internas. El estado se guarda en `sessionStorage`.
+- **Preloader**: intro completa en la primera visita y barrido rápido sin repetir el contador en navegaciones internas. El estado se guarda en `sessionStorage`. El cambio entre camisetas y tazas no muestra el preloader.
 - **Accesibilidad**: con `prefers-reduced-motion: reduce` se desactivan scroll inercial, reveals, splits, parallax, marquee y preloader. Si JavaScript no está disponible, el contenido permanece visible.
 
 La clase `js` se añade en el `<head>` antes de pintar para evitar parpadeos. Si `animations.js` no llegara a arrancar, un temporizador de seguridad añade `motion-fallback` y muestra todo el contenido.

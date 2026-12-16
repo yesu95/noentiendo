@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>
     document.documentElement.classList.add('js');
+    try {
+      if (sessionStorage.getItem('noentiendo:skip-preloader')) {
+        sessionStorage.removeItem('noentiendo:skip-preloader');
+        sessionStorage.setItem('noentiendo:visited', '1');
+        document.documentElement.classList.add('skip-preloader');
+      } else if (sessionStorage.getItem('noentiendo:visited')) {
+        document.documentElement.classList.add('is-visited');
+      }
+    } catch (error) {}
     window.setTimeout(function () {
       if (document.documentElement.classList.contains('is-motion-ready')) return;
       document.documentElement.classList.add('motion-fallback');
@@ -61,7 +70,9 @@
             <span class="faq__icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            <p>Haces el pedido, nosotros hacemos magia. Recibirás un correo cuando salga. Si no llega, tampoco entendemos qué pasó (pero lo arreglamos).</p>
+            <div class="faq__answer-inner">
+              <p>Haces el pedido, nosotros hacemos magia. Recibirás un correo cuando salga. Si no llega, tampoco entendemos qué pasó (pero lo arreglamos).</p>
+            </div>
           </div>
         </details>
 
@@ -71,7 +82,9 @@
             <span class="faq__icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            <p>Envío 1,95€. Gratis a partir de 40€. Llega rápido, salvo que el universo tenga otros planes.</p>
+            <div class="faq__answer-inner">
+              <p>Envío 1,95€. Gratis a partir de 40€. Llega rápido, salvo que el universo tenga otros planes.</p>
+            </div>
           </div>
         </details>
 
@@ -81,7 +94,9 @@
             <span class="faq__icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            <p>Tienes 14 días para devolverlo. Sin dramas. Solo que la prenda venga viva y sin historias raras.</p>
+            <div class="faq__answer-inner">
+              <p>Tienes 14 días para devolverlo. Sin dramas. Solo que la prenda venga viva y sin historias raras.</p>
+            </div>
           </div>
         </details>
 
@@ -91,7 +106,9 @@
             <span class="faq__icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            <p>Algodón orgánico 200gsm. Suaves, con cuerpo y preparadas para aguantar existenciales y lavadoras.</p>
+            <div class="faq__answer-inner">
+              <p>Algodón orgánico 200gsm. Suaves, con cuerpo y preparadas para aguantar existenciales y lavadoras.</p>
+            </div>
           </div>
         </details>
 
@@ -101,7 +118,9 @@
             <span class="faq__icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            <p>Si dudas entre dos tallas, coge la que te deje respirar. La otra también te quedará bien, pero con más personalidad.</p>
+            <div class="faq__answer-inner">
+              <p>Si dudas entre dos tallas, coge la que te deje respirar. La otra también te quedará bien, pero con más personalidad.</p>
+            </div>
           </div>
         </details>
 
@@ -111,7 +130,9 @@
             <span class="faq__icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            <p>Lávalas del revés, agua fría y nada de secadora agresiva. Trátalas mejor que a tus dudas.</p>
+            <div class="faq__answer-inner">
+              <p>Lávalas del revés, agua fría y nada de secadora agresiva. Trátalas mejor que a tus dudas.</p>
+            </div>
           </div>
         </details>
 
@@ -121,7 +142,9 @@
             <span class="faq__icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            <p>Cerámica de 350ml. Aguantan café, té y preguntas existenciales a las 8:00.</p>
+            <div class="faq__answer-inner">
+              <p>Cerámica de 350ml. Aguantan café, té y preguntas existenciales a las 8:00.</p>
+            </div>
           </div>
         </details>
 
@@ -131,7 +154,9 @@
             <span class="faq__icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            <p>¿Tienes una duda rara? Perfecto, es nuestro idioma. Escríbenos por Instagram y fingiremos que lo entendemos.</p>
+            <div class="faq__answer-inner">
+              <p>¿Tienes una duda rara? Perfecto, es nuestro idioma. Escríbenos por Instagram y fingiremos que lo entendemos.</p>
+            </div>
           </div>
         </details>
       </div>

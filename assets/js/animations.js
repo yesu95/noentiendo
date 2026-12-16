@@ -263,6 +263,58 @@
     });
   }
 
+  /* ==================== FAQ ==================== */
+  function initFaq() {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.faq__item'));
+    if (!items.length || reduceMotion) return;
+
+    items.forEach(function (item) {
+      var summary = item.querySelector('.faq__question');
+      var answer = item.querySelector('.faq__answer');
+      if (!summary || !answer) return;
+
+      var closing = false;
+
+      summary.addEventListener('click', function (event) {
+        event.preventDefault();
+        if (closing) return;
+
+        if (!item.open) {
+          item.classList.add('is-preparing');
+          item.open = true;
+          void answer.offsetHeight;
+          item.classList.remove('is-preparing');
+          item.classList.add('is-open');
+          return;
+        }
+
+        closing = true;
+        item.classList.remove('is-open');
+        item.classList.add('is-closing');
+
+        var done = false;
+
+        function finishClose() {
+          if (done) return;
+          done = true;
+          closing = false;
+          item.open = false;
+          item.classList.remove('is-closing');
+          answer.removeEventListener('transitionend', onEnd);
+        }
+
+        function onEnd(event) {
+          if (event.target === answer && event.propertyName === 'grid-template-rows') {
+            finishClose();
+          }
+        }
+
+        answer.addEventListener('transitionend', onEnd);
+        window.setTimeout(finishClose, 650);
+      });
+    });
+  }
+
   /* ==================== PRELOADER Y TRANSICIONES ==================== */
   function initPreloader() {
     var preloader = document.querySelector('[data-preloader]');
@@ -274,38 +326,60 @@
     }
 
     var storageKey = 'noentiendo:visited';
-    var firstVisit = true;
+    var skipKey = 'noentiendo:skip-preloader';
+    var skipping = root.classList.contains('skip-preloader');
+    var firstVisit = !root.classList.contains('is-visited') && !skipping;
+
+    if (skipping) {
+      preloader.classList.add('is-done');
+      preloader.setAttribute('aria-hidden', 'true');
+      root.classList.remove('skip-preloader');
+      root.classList.add('is-visited');
+    }
 
     try {
-      firstVisit = !sessionStorage.getItem(storageKey);
       sessionStorage.setItem(storageKey, '1');
-    } catch (error) {
-      firstVisit = true;
-    }
+    } catch (error) {}
 
-    var duration = firstVisit ? 1100 : 300;
     var count = preloader.querySelector('[data-preloader-count]');
     var bar = preloader.querySelector('[data-preloader-bar]');
-    var start = performance.now();
-    var finished = false;
+    var finished = skipping;
 
-    function finish() {
+    function finish(delay) {
       if (finished) return;
       finished = true;
-      preloader.classList.add('is-done');
       window.setTimeout(function () {
-        preloader.setAttribute('aria-hidden', 'true');
-      }, 700);
+        preloader.classList.add('is-done');
+        window.setTimeout(function () {
+          preloader.setAttribute('aria-hidden', 'true');
+        }, 700);
+      }, delay || 0);
     }
 
-    function frame(now) {
-      var progress = Math.min(1, (now - start) / duration);
-      if (count) count.textContent = String(Math.round(progress * 100)).padStart(2, '0');
-      if (bar) bar.style.transform = 'scaleX(' + progress + ')';
-      if (progress < 1) {
-        requestAnimationFrame(frame);
+    if (!skipping) {
+      if (!firstVisit) {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            finish(60);
+          });
+        });
       } else {
-        finish();
+        var duration = 1600;
+        var start = null;
+
+        function frame(now) {
+          if (start === null) start = now;
+          var progress = Math.max(0, Math.min(1, (now - start) / duration));
+          if (count) count.textContent = String(Math.round(progress * 100)).padStart(2, '0');
+          if (bar) bar.style.transform = 'scaleX(' + progress + ')';
+          if (progress < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            finish(180);
+          }
+        }
+
+        requestAnimationFrame(frame);
       }
     }
 
@@ -316,8 +390,6 @@
     preloader.addEventListener('touchmove', function (event) {
       event.preventDefault();
     }, { passive: false });
-
-    requestAnimationFrame(frame);
 
     window.addEventListener('pageshow', function (event) {
       if (event.persisted) preloader.remove();
@@ -345,8 +417,18 @@
       if (url.protocol !== 'http:' && url.protocol !== 'https:' && url.protocol !== 'file:') return;
       if (url.pathname === window.location.pathname && url.search === window.location.search) return;
 
+      if (link.hasAttribute('data-no-preloader')) {
+        try {
+          sessionStorage.setItem(skipKey, '1');
+        } catch (error) {}
+        return;
+      }
+
       event.preventDefault();
       leaving = true;
+      try {
+        sessionStorage.setItem(storageKey, '1');
+      } catch (error) {}
       preloader.classList.remove('is-done');
       preloader.classList.add('is-covering');
       preloader.removeAttribute('aria-hidden');
@@ -370,6 +452,7 @@
   initSplitText();
   initHero();
   initReveals();
+  initFaq();
   initPreloader();
 
   window.NoentiendoMotion = { reveal: initReveals };

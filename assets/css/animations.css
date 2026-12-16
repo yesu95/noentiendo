@@ -12,8 +12,7 @@ html.js [data-reveal] {
   transform: translate3d(0, 2.25rem, 0);
   transition:
     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay),
-    clip-path 1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
   will-change: opacity, transform;
 }
 
@@ -41,6 +40,9 @@ html.js [data-reveal="clip"] {
 html.js [data-reveal].is-inview {
   opacity: 1;
   transform: none;
+}
+
+html.js [data-reveal="clip"].is-inview {
   clip-path: inset(0 0 0 0);
 }
 
@@ -56,10 +58,24 @@ html.js [data-reveal="clip"].is-inview img {
 
 /* La máscara vive en el contenedor para no romper el IntersectionObserver */
 html.js [data-reveal="media"] {
+  --media-bg: #d8d8d0;
+  background-color: var(--color-yellow);
   opacity: 1;
   transform: none;
-  transition: none;
+  transition: background-color 0.45s ease 1.45s;
   will-change: auto;
+}
+
+html.js [data-reveal="media"].is-inview {
+  background-color: var(--media-bg);
+}
+
+html.js .about__media--portrait[data-reveal="media"] {
+  --media-bg: transparent;
+}
+
+html.js .product__figure[data-reveal="media"] {
+  --media-bg: var(--color-white);
 }
 
 html.js [data-reveal="media"] img {
@@ -143,11 +159,15 @@ html.js [data-hero].is-ready [data-hero-item] {
 }
 
 html.js [data-hero-media] {
+  background-color: var(--color-yellow);
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+  transition:
+    clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+    background-color 0.45s ease 1.4s;
 }
 
 html.js [data-hero].is-ready [data-hero-media] {
+  background-color: #d8d8d0;
   clip-path: inset(0 0 0 0);
 }
 
@@ -203,20 +223,19 @@ summary:focus-visible {
 }
 
 /* ==================== HOVERS ==================== */
-.product-card {
-  position: relative;
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.product-card__media img {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+.main-nav__link,
+.footer__social-links a,
+.footer__email {
+  display: inline-block;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
 }
 
 .main-nav__link {
   transition:
-    border-color 0.2s ease,
+    background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -245,9 +264,18 @@ summary:focus-visible {
   transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.footer__email {
+  transition:
+    background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease;
+}
+
 .catalog__more a:hover,
 .back-link:hover,
-.footer__social-links a:hover {
+.main-nav__link:hover,
+.main-nav__link.is-active,
+.footer__social-links a:hover,
+.footer__email:hover {
   background-size: 100% 2px;
   text-decoration: none;
 }
@@ -272,18 +300,39 @@ summary:focus-visible {
     box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.faq__item {
-  transition: background-color 0.2s ease;
-}
-
-.faq__question {
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
 .faq__icon {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==================== FAQ ==================== */
+html.js .faq__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+html.js .faq__answer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+html.js .faq__item[open] .faq__answer,
+html.js .faq__item.is-open .faq__answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+html.js .faq__item.is-preparing .faq__answer,
+html.js .faq__item.is-closing .faq__answer {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+html.js .faq__item.is-closing .faq__icon {
+  transform: none;
 }
 
 .about__sticker,
@@ -301,26 +350,12 @@ summary:focus-visible {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.footer__email {
-  transition: color 0.2s ease;
-}
-
 html.js [data-parallax] {
   transform: translate3d(0, var(--parallax-y, 0px), 0);
   will-change: transform;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html.js .product-card[data-reveal].is-inview:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 6px 6px 0 var(--color-black);
-    z-index: 1;
-  }
-
-  .product-card:hover .product-card__media img {
-    transform: scale(1.06);
-  }
-
   .main-nav__link:hover {
     transform: translateY(-2px);
   }
@@ -350,14 +385,6 @@ html.js [data-parallax] {
   .product__thumb:hover {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0 var(--color-black);
-  }
-
-  .faq__item:hover {
-    background: var(--color-cream);
-  }
-
-  .faq__question:hover {
-    box-shadow: inset 4px 0 0 var(--color-black);
   }
 
   html.js .about__media--collage:hover .about__sticker.is-inview {
@@ -399,6 +426,16 @@ html.js [data-parallax] {
 
 html:not(.js) .preloader {
   display: none;
+}
+
+html.skip-preloader .preloader {
+  display: none;
+}
+
+html.is-visited .preloader__inner,
+.preloader.is-covering .preloader__inner {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .preloader.is-covering {
@@ -491,10 +528,19 @@ html.motion-fallback [data-split] .split-word__inner {
   transition: none;
 }
 
+html.motion-fallback [data-reveal="media"],
+html.motion-fallback [data-reveal="media"].is-inview {
+  background-color: var(--media-bg);
+}
+
 html.motion-fallback [data-reveal="media"] img {
   clip-path: none;
   transform: none;
   transition: none;
+}
+
+html.motion-fallback [data-hero-media] {
+  background-color: #d8d8d0;
 }
 
 html.motion-fallback [data-parallax] {
@@ -536,9 +582,31 @@ html.motion-fallback [data-parallax] {
     transition: none;
   }
 
+  html.js [data-reveal="media"],
+  html.js [data-reveal="media"].is-inview {
+    background-color: var(--media-bg);
+    transition: none;
+  }
+
   html.js [data-reveal="media"] img {
     clip-path: none;
     transform: none;
+    transition: none;
+  }
+
+  html.js [data-hero-media] {
+    background-color: #d8d8d0;
+  }
+
+  html.js .faq__answer {
+    transition: none;
+  }
+
+  .main-nav__link,
+  .footer__social-links a,
+  .footer__email,
+  .catalog__more a,
+  .back-link {
     transition: none;
   }
 
