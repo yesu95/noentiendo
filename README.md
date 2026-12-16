@@ -49,6 +49,7 @@ No hay backend, base de datos ni pasarela de pago. Todo el comportamiento se eje
 noentiendo/
 ├── assets/
 │   ├── css/
+│   │   ├── animations.css   # Reveals, scroll inercial y movimiento
 │   │   ├── main.css         # Layout, componentes y estilos generales
 │   │   └── tokens.css       # Colores, tipografías, espaciado y variables
 │   ├── img/
@@ -59,6 +60,7 @@ noentiendo/
 │   │   ├── favicon.png      # Favicon
 │   │   └── logo.png         # Logotipo principal
 │   ├── js/
+│   │   ├── animations.js    # Scroll inercial y reveals al hacer scroll
 │   │   └── main.js          # Drawers, carrito demo y control de cantidad
 │   └── videos/              # Recursos de vídeo reservados
 ├── modules/
@@ -178,6 +180,7 @@ Los componentes se montan en elementos con `data-component="..."` y se cargan co
 | `modules/cart-drawer.js` | `[data-component="cart-drawer"]` | Overlay, menú móvil y carrito |
 | `modules/product.js` | `[data-product]` | Producto, imágenes, migas de vuelta y título |
 | `assets/js/main.js` | Global | Apertura/cierre de drawers, tecla Escape, carrito demo y cantidad |
+| `assets/js/animations.js` | Global | Scroll inercial, reveals y movimiento de la interfaz |
 
 ---
 

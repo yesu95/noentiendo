@@ -1,0 +1,170 @@
+/* ==================== MOVIMIENTO GLOBAL ==================== */
+/* Todo se hace con APIs nativas y respeta prefers-reduced-motion. */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function isOverlayOpen() {
+    return document.body.style.overflow === 'hidden' ||
+      !!document.querySelector('.drawer.is-open');
+  }
+
+  /* ==================== SCROLL INERCIAL ==================== */
+  /* Solo en desktop: en táctil manda el scroll nativo y no se secuestra nada. */
+  function initSmoothScroll() {
+    if (reduceMotion || !finePointer) return;
+
+    var target = window.scrollY;
+    var current = target;
+    var frame = null;
+    var animating = false;
+
+    function maxScroll() {
+      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    function clamp(value) {
+      return Math.max(0, Math.min(value, maxScroll()));
+    }
+
+    function stop() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = null;
+      animating = false;
+    }
+
+    function tick() {
+      var distance = target - current;
+
+      if (Math.abs(distance) < 0.5) {
+        current = target;
+        window.scrollTo(0, current);
+        stop();
+        return;
+      }
+
+      current += distance * 0.14;
+      window.scrollTo(0, current);
+      frame = requestAnimationFrame(tick);
+    }
+
+    function start() {
+      if (animating) return;
+      animating = true;
+      frame = requestAnimationFrame(tick);
+    }
+
+    function scrollTo(value) {
+      target = clamp(value);
+      start();
+    }
+
+    root.classList.add('is-smooth');
+
+    window.addEventListener('wheel', function (event) {
+      if (event.ctrlKey || event.defaultPrevented) return;
+      if (event.target.closest && event.target.closest('.drawer, .overlay, [data-native-scroll]')) return;
+      if (isOverlayOpen()) return;
+
+      event.preventDefault();
+
+      var delta = event.deltaY;
+      if (event.deltaMode === 1) delta *= 16;
+      if (event.deltaMode === 2) delta *= window.innerHeight;
+
+      target = clamp(target + delta);
+      start();
+    }, { passive: false });
+
+    window.addEventListener('keydown', function (event) {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target.closest && event.target.closest('button, a, summary, input, textarea, select, [contenteditable]')) return;
+      if (isOverlayOpen()) return;
+
+      var step = window.innerHeight * 0.85;
+      var next = null;
+
+      switch (event.key) {
+        case 'PageDown': next = target + step; break;
+        case 'PageUp': next = target - step; break;
+        case 'Home': next = 0; break;
+        case 'End': next = maxScroll(); break;
+        case 'ArrowDown': next = target + 90; break;
+        case 'ArrowUp': next = target - 90; break;
+        case ' ': next = target + (event.shiftKey ? -step : step); break;
+        default: return;
+      }
+
+      event.preventDefault();
+      scrollTo(next);
+    });
+
+    window.addEventListener('scroll', function () {
+      if (animating) return;
+      current = window.scrollY;
+      target = current;
+    }, { passive: true });
+
+    window.addEventListener('resize', function () {
+      target = clamp(target);
+      current = clamp(current);
+      if (!animating) {
+        current = target = window.scrollY;
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+
+      var hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+
+      var element = hash === '#top' ? null : document.getElementById(hash.slice(1));
+      var top = element ? element.getBoundingClientRect().top + window.scrollY : 0;
+
+      event.preventDefault();
+      scrollTo(top);
+
+      if (history.pushState) history.pushState(null, '', hash);
+    });
+
+    current = target = window.scrollY;
+  }
+
+  /* ==================== REVEALS AL HACER SCROLL ==================== */
+  function initReveals() {
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if (!items.length) return;
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-stagger]'), function (group) {
+      var children = group.querySelectorAll('[data-reveal]');
+      Array.prototype.forEach.call(children, function (child, index) {
+        child.style.setProperty('--reveal-delay', (index * 70) + 'ms');
+      });
+    });
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      items.forEach(function (item) { item.classList.add('is-inview'); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-inview');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    items.forEach(function (item) { observer.observe(item); });
+  }
+
+  initSmoothScroll();
+  initReveals();
+
+  window.NoentiendoMotion = { reveal: initReveals };
+})();
