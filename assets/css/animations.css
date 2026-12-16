@@ -54,6 +54,38 @@ html.js [data-reveal="clip"].is-inview img {
   transform: scale(1);
 }
 
+/* La máscara vive en el contenedor para no romper el IntersectionObserver */
+html.js [data-reveal="media"] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+
+html.js [data-reveal="media"] img {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.06);
+  transition:
+    clip-path 1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal="media"].is-inview img {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+
+/* Cuando la propia imagen es la máscara */
+html.js img[data-reveal="clip"] {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.06);
+}
+
+html.js img[data-reveal="clip"].is-inview {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+
 /* ==================== TEXTO PARTIDO ==================== */
 html.js [data-split] .split-word {
   display: inline-block;
@@ -162,6 +194,12 @@ html.motion-fallback [data-split] .split-word__inner {
   transition: none;
 }
 
+html.motion-fallback [data-reveal="media"] img {
+  clip-path: none;
+  transform: none;
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.js [data-reveal],
   html.js [data-reveal].is-inview {
@@ -193,6 +231,12 @@ html.motion-fallback [data-split] .split-word__inner {
   }
 
   html.js [data-split] .split-word__inner {
+    transform: none;
+    transition: none;
+  }
+
+  html.js [data-reveal="media"] img {
+    clip-path: none;
     transform: none;
     transition: none;
   }
