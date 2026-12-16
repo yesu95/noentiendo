@@ -269,6 +269,7 @@ ul {
   width: min(100% - 4rem, 1600px);
   margin-inline: auto;
   padding-block: 6rem 5rem;
+  padding-inline: 5rem;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: var(--space-16);
@@ -450,6 +451,7 @@ ul {
   width: min(100% - 4rem, 1600px);
   margin-inline: auto;
   padding-block: 8rem 6.5rem;
+  padding-inline: 5rem;
 }
 
 .manifesto__title {
@@ -552,6 +554,7 @@ ul {
 .instagram {
   width: 100%;
   padding-block: 7rem 6rem;
+  padding-inline: 5rem;
 }
 
 .instagram__inner {
@@ -599,7 +602,7 @@ ul {
 .page-hero {
   width: 100%;
   padding-block: 7rem 4rem;
-  padding-inline: 2rem;
+  padding-inline: 5rem;
 }
 
 .shop-tabs {
@@ -635,6 +638,7 @@ ul {
   width: min(100% - 4rem, 1600px);
   margin-inline: auto;
   padding-block: 7rem 5rem;
+  padding-inline: 5rem;
 }
 
 .about__heading {
@@ -746,6 +750,7 @@ ul {
   width: min(100% - 4rem, 1600px);
   margin-inline: auto;
   padding-block: 6rem 8rem;
+  padding-inline: 5rem;
   min-height: 55vh;
 }
 
@@ -833,6 +838,7 @@ ul {
   width: min(100% - 4rem, 1600px);
   margin-inline: auto;
   padding-block: 6rem 8rem;
+  padding-inline: 5rem;
 }
 
 .back-link {
@@ -983,6 +989,7 @@ ul {
   background: #000;
   color: #fff;
   padding-block: 8rem 4rem;
+  padding-inline: 5rem;
   margin-top: 4rem;
 }
 
@@ -1435,8 +1442,15 @@ ul {
     padding-right: 1rem;
   }
 
-  .page-hero {
-    padding-inline: 1rem;
+  .hero,
+  .manifesto,
+  .instagram,
+  .page-hero,
+  .about,
+  .faq,
+  .product,
+  .site-footer {
+    padding-inline: 2rem;
   }
 
   .product-grid {
@@ -1549,6 +1563,17 @@ ul {
   .product,
   .footer__inner {
     width: min(100% - 1.5rem, 1600px);
+  }
+
+  .hero,
+  .manifesto,
+  .instagram,
+  .page-hero,
+  .about,
+  .faq,
+  .product,
+  .site-footer {
+    padding-inline: 1rem;
   }
 
   .catalog__more {
