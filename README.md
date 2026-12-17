@@ -8,21 +8,6 @@ Repositorio: <https://github.com/yesu95/noentiendo>
 
 ---
 
-## Contenido
-
-- [Descripción](#descripción)
-- [Tecnologías](#tecnologías)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Instalación y ejecución](#instalación-y-ejecución)
-- [Secciones del sitio](#secciones-del-sitio)
-- [Animaciones y movimiento](#animaciones-y-movimiento)
-- [Componentes JavaScript](#componentes-javascript)
-- [Notas sobre el carrito](#notas-sobre-el-carrito)
-- [Flujo de Git](#flujo-de-git)
-- [Licencia](#licencia)
-
----
-
 ## Descripción
 
 `noentiendo` es una tienda demo de merchandising: camisetas, tazas y una identidad visual basada en collages, colores fuertes, tipografía expresiva y una estética deliberadamente caótica.
@@ -105,26 +90,6 @@ No hay que instalar dependencias ni ejecutar un build. El proyecto se sirve dire
 2. Abre la carpeta en Visual Studio Code.
 3. Instala la extensión **Live Server** si no la tienes.
 4. Clic derecho sobre `index.html` → **Open with Live Server**.
-
-### Opción 2: Python
-
-Desde la raíz del proyecto:
-
-```powershell
-python -m http.server 8000
-```
-
-Después abre:
-
-```text
-http://localhost:8000
-```
-
-### Opción 3: abrir el archivo directamente
-
-Puedes abrir `index.html` en el navegador, pero se recomienda usar un servidor local para asegurar que las rutas relativas y los scripts se comporten igual que en un entorno real.
-
-Para detener el servidor de Python, pulsa `Ctrl + C`.
 
 ---
 
@@ -241,3 +206,29 @@ Subida de proyecto inicial: tienda noentiendo
 ## Licencia
 
 Este proyecto se distribuye bajo la licencia **Apache License 2.0**. Consulta el archivo [`LICENSE`](LICENSE) para más información.
+
+---
+
+## Comparación con el proyecto manual
+
+### ¿Qué ha sido más rápido con IA?
+
+Estructurar el proyecto, crear los archivos HTML, las bases del CSS y básicamente la estructura en sí.
+
+### ¿Qué ha sido más difícil de controlar?
+
+El diseño de cosas, por ejemplo la "Scatter Gallery", si no le explicas claramente lo que quieres o le pasas una referencia exacta, el no puede entender si algo está "bonito" al ojo humano o no. Se basa en referencias y tienes que guiarlo mucho enseñándole muchas referencias.
+
+El código también es dificil de controlar, puedes pedirle que haga x o y pero si no sabes muy bien el como quieres qeu lo haga es más dificil de controlar.
+
+### ¿Qué partes del código has tenido que corregir?
+
+En cuanto al HTML y CSS, la gallería, los espacios entre las secciones y las positions relative de las imágenes. Básicamente son cosas del diseño que dependen más del gusto o que visualmente quede "armonioso".
+
+### ¿Qué resultado visual es más fiel al diseño de la PEC 3?
+
+El de IA. Le pasé fotos de referencias y le expliqué que siguiera el diseño al pie de la letra. En el que hice a mano me tomé mucha más libertad e iba cambiando cosas a medida que iba escribiendo cosas.
+
+### ¿Qué has aprendido al comparar ambos procesos?
+
+La IA es una herramienta obligatoria en muchos aspectos del diseño web. Agiliza tiempos, resuelve dudas y errores pero muchas veces no hace exactamente lo que quieres si no se lo explicas cuidadosamente. No es perfecta ni conoce cómo te gusta estructurar una web, no te hace un código de JS para que tú puedas entenderlo, simplemente que cumpla lo que haces y punto. Es necesaria pero también es necesario que uno tenga unas bases de conocimiento, cuanto más sepas y mejor puedas explicar lo que quieres hacer más facil es de realizar prompts.
