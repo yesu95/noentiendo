@@ -42,7 +42,7 @@
         '<div class="cart-state" data-cart-full>' +
           '<div class="cart-item">' +
             '<div class="cart-item__media">' +
-              '<img src="' + root + 'assets/img/tazas/taza_4.png" alt="Taza ¡Poof!">' +
+              '<img src="' + root + 'assets/img/tazas/taza_6.png" alt="Taza ¡Poof!">' +
             '</div>' +
             '<div class="cart-item__info">' +
               '<p class="cart-item__name">Taza ¡Poof!</p>' +
