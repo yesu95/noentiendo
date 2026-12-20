@@ -1,35 +1,45 @@
-# SKILLS — Ajustes y criterios aplicados
+# SKILLS — Checklist de calidad
 
-Definición de los ajustes/skills (reglas de trabajo) aplicados durante el desarrollo del proyecto.
+Lista de comprobaciones que todo código del proyecto (generado por IA o a mano) debería cumplir antes de darlo por bueno. Si algo no la pasa, se corrige.
 
-## 1. Stack y alcance
-- Sitio estático: **HTML + CSS + JavaScript vanilla**.
-- Sin frameworks, sin bundlers, sin dependencias de runtime.
-- Sin backend, sin persistencia real de carrito, sin pasarela de pago.
+## Accesibilidad
 
-## 2. Estructura del proyecto
-- HTML de páginas en raíz (`index.html`) y `pages/`.
-- Estilos en `assets/css/` separados por responsabilidad (`tokens.css`, `main.css`, `animations.css`).
-- Lógica JS en `assets/js/` y componentes reutilizables en `modules/`.
-- Recursos estáticos en `assets/img/`.
+- Todas las imágenes llevan `alt` descriptivo (o `alt=""` si son decorativas).
+- Los enlaces tienen texto significativo; si solo llevan icono, añadir `aria-label` o `title`.
+- Los botones son `<button>`, no `<div>` con `onclick`.
+- La web se puede navegar con teclado y el foco es visible (`:focus-visible`).
+- Los drawers se cierran con la tecla Escape y usan atributos `aria-*` básicos.
+- Si hay formularios, usan `<label>` asociado a cada campo y mensajes de error claros.
 
-## 3. HTML y componentes
-- Marcar secciones con HTML semántico (`header`, `main`, `section`, `footer`, `nav`).
-- Reutilizar header/footer/marquee/cart-drawer mediante componentes con `data-component`.
-- Mantener una sola plantilla de producto (`pages/product.html`) alimentada por datos en JS.
+## HTML semántico
 
-## 4. CSS y responsive
-- Usar custom properties de `tokens.css` para colores/tipografía/espaciado.
-- Mantener coherencia visual entre páginas (misma cabecera, footer y lenguaje gráfico).
-- Incluir adaptación responsive básica con media queries.
+- Usar `header`, `nav`, `main`, `section`, `article`, `footer` según corresponda.
+- Un único `<h1>` por página.
+- Idioma declarado en `<html lang="es">` y `<meta charset="UTF-8">`.
+- `<meta name="viewport">` presente para el responsive.
+- Reutilizar los componentes compartidos con `data-component` y mantener una sola plantilla de producto (`pages/product.html`).
 
-## 5. JavaScript e interacción
-- JS nativo, sin librerías externas.
-- Interacciones mínimas requeridas cubiertas: menú/carrito (drawers), FAQ y controles de cantidad.
-- No romper el contenido si JS falla.
+## CSS
 
-## 6. Git y entrega
-- Repositorio con historial de commits descriptivos.
-- Incluir `.gitignore` y `.gitattributes`.
-- Incluir `README.md` con documentación, proceso/entrega y comparación con el proyecto manual.
-- Incluir archivos de la rúbrica: `PLAN.md`, `AGENTS.md`, `SKILLS.md`.
+- Sin atributos `style` en el HTML; los estilos viven en `assets/css/`.
+- Usar las variables de `tokens.css` para tipografías y estilos base.
+- Media queries para escritorio, tablet y móvil.
+- Desactivar con `prefers-reduced-motion: reduce` las animaciones principales (reveals, marquee, preloader, parallax y scroll inercial).
+
+## JavaScript
+
+- JavaScript nativo, sin librerías. Los scripts externos se cargan con `defer`.
+- El contenido principal se mantiene visible si JS no arranca (fallback de animaciones y preloader).
+- Código comentado, con delegación de eventos y cierre de drawers con Escape.
+
+## Rendimiento
+
+- Sin librerías ni dependencias de JavaScript.
+- Cada página carga solo los módulos JS que necesita.
+- Recursos estáticos organizados dentro de `assets/`.
+
+## Validación y entrega
+
+- Revisar que la consola del navegador no muestre errores de JavaScript antes de entregar.
+- Comprobar las páginas en escritorio y móvil antes de cerrar un cambio.
+- Repasar esta checklist antes de dar una tarea por terminada o fusionar una rama (ver `GIT.md`).

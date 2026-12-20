@@ -62,9 +62,15 @@ noentiendo/
 │   ├── faq.html             # Preguntas frecuentes
 │   ├── product.html         # Ficha dinámica de producto
 │   └── tazas.html           # Listado de tazas
+├── _exports/                # Export de la conversación de la sesión
+├── .gitattributes           # Normalización de saltos de línea
 ├── .gitignore
+├── AGENTS.md                # Roles y reglas para trabajar con IA
+├── GIT.md                   # Estrategia de ramas y cómo se ha trabajado
 ├── LICENSE                  # Apache License 2.0
+├── PLAN.md                  # Seguimiento y estado del proyecto
 ├── README.md
+├── SKILLS.md                # Checklist de calidad
 └── index.html               # Home
 ```
 
@@ -183,29 +189,9 @@ Los botones de cantidad también son demostrativos: actualizan el número visibl
 
 ---
 
-## Flujo de Git
+## Git
 
-El proyecto usa mensajes de commit descriptivos. A partir de la subida inicial, se recomienda seguir Convencional Commits:
-
-```text
-feat: añadir filtro por categoría en el catálogo
-fix: corregir apertura del menú móvil en Safari
-docs: actualizar README con instrucciones de instalación
-style: ajustar espaciado de las tarjetas de producto
-refactor: simplificar renderizado del header
-```
-
-El primer commit del proyecto se denomina:
-
-```text
-Subida de proyecto inicial: tienda noentiendo
-```
-
----
-
-## Licencia
-
-Este proyecto se distribuye bajo la licencia **Apache License 2.0**. Consulta el archivo [`LICENSE`](LICENSE) para más información.
+El proyecto está en la rama `main` y los commits siguen Conventional Commits (`feat:`, `fix:`, `style:`, `docs:`, `refactor:`). Todo está explicado en [`GIT.md`](GIT.md).
 
 ---
 
@@ -217,13 +203,13 @@ Estructurar el proyecto, crear los archivos HTML, las bases del CSS y básicamen
 
 ### ¿Qué ha sido más difícil de controlar?
 
-El diseño de cosas, por ejemplo la "Scatter Gallery", si no le explicas claramente lo que quieres o le pasas una referencia exacta, el no puede entender si algo está "bonito" al ojo humano o no. Se basa en referencias y tienes que guiarlo mucho enseñándole muchas referencias.
+El diseño de cosas, por ejemplo la "Scatter Gallery": si no le explicas claramente lo que quieres o le pasas una referencia exacta, él no puede entender si algo está "bonito" al ojo humano o no. Se basa en referencias y tienes que guiarlo mucho enseñándole muchas referencias.
 
-El código también es dificil de controlar, puedes pedirle que haga x o y pero si no sabes muy bien el como quieres qeu lo haga es más dificil de controlar.
+El código también es difícil de controlar: puedes pedirle que haga x o y, pero si no sabes muy bien cómo quieres que lo haga es más difícil de controlar.
 
 ### ¿Qué partes del código has tenido que corregir?
 
-En cuanto al HTML y CSS, la gallería, los espacios entre las secciones y las positions relative de las imágenes. Básicamente son cosas del diseño que dependen más del gusto o que visualmente quede "armonioso".
+En cuanto al HTML y CSS, la galería, los espacios entre las secciones y los `position: relative` de las imágenes. Básicamente son cosas del diseño que dependen más del gusto o de que visualmente quede "armonioso".
 
 ### ¿Qué resultado visual es más fiel al diseño de la PEC 3?
 
@@ -231,4 +217,4 @@ El de IA. Le pasé fotos de referencias y le expliqué que siguiera el diseño a
 
 ### ¿Qué has aprendido al comparar ambos procesos?
 
-La IA es una herramienta obligatoria en muchos aspectos del diseño web. Agiliza tiempos, resuelve dudas y errores pero muchas veces no hace exactamente lo que quieres si no se lo explicas cuidadosamente. No es perfecta ni conoce cómo te gusta estructurar una web, no te hace un código de JS para que tú puedas entenderlo, simplemente que cumpla lo que haces y punto. Es necesaria pero también es necesario que uno tenga unas bases de conocimiento, cuanto más sepas y mejor puedas explicar lo que quieres hacer más facil es de realizar prompts.
+La IA es una herramienta obligatoria en muchos aspectos del diseño web. Agiliza tiempos, resuelve dudas y errores, pero muchas veces no hace exactamente lo que quieres si no se lo explicas cuidadosamente. No es perfecta ni conoce cómo te gusta estructurar una web; no te hace un código de JS para que tú puedas entenderlo, simplemente que cumpla lo que le pides y punto. Es necesaria, pero también es necesario que uno tenga unas bases de conocimiento: cuanto más sepas y mejor puedas explicar lo que quieres hacer, más fácil es de realizar prompts.
