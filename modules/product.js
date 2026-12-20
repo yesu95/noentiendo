@@ -55,8 +55,8 @@
       image: "assets/img/camisetas/camiseta_9.png",
       back: "pages/camisetas.html"
     },
-    "camiseta-nombre": {
-      name: "Camiseta nombre",
+    "camiseta-please-be-quiet": {
+      name: "Please be quiet",
       category: "Camiseta",
       price: "25.99 €",
       description: "El nombre da igual. El mood es el que cuenta.",
