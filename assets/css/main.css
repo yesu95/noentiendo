@@ -7,6 +7,11 @@
   padding: 0;
 }
 
+::selection {
+  background-color: var(--color-yellow);
+  color: var(--color-black);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -385,10 +390,12 @@ ul {
   height: 100%;
   object-fit: contain;
   filter: none;
+  transition: .3s;
+  transform: scale(0.85);
 }
 
 .product-card:hover .product-card__media img {
-  transform: scale(1.02);
+  transform: scale(1);
 }
 
 .product-card__body {
@@ -1028,6 +1035,7 @@ ul {
   line-height: 1.1;
   color: #fff;
   font-weight: 400;
+  width: fit-content;
 }
 
 .footer__right {
